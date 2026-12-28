@@ -29,3 +29,15 @@ kommen aus der DB. Die Sätze des Verlierers stehen dort nicht; sie kommen aus
 ## Frontend entwickeln
 
 FastAPI laufen lassen und in `frontend/` zusätzlich `npm run dev` starten.
+
+Tests: `pip install -r requirements-dev.txt`, dann `python -m pytest`.
+
+## Auf FastAPI Cloud bereitstellen
+
+1. Einmalig anmelden: `fastapi cloud login`
+2. Frontend bauen: `npm run build` in `frontend/` (die Cloud baut es nicht selbst)
+3. Im Projektordner: `fastapi cloud deploy`
+
+Die `.env` wird nie hochgeladen. `DB_HOST`, `DB_PORT`, `DB_USER`,
+`DB_PASSWORD` und `DB_NAME` gehören im Dashboard unter «Environment Variables»
+hinein, das Passwort als Secret. Ohne sie zeigt die App die Ersatzkopie.

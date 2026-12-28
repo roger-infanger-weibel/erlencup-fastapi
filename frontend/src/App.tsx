@@ -14,7 +14,6 @@ const TABS = [
   { id: "overview", label: "Übersicht" },
   { id: "tally", label: "Strichliste" },
   { id: "analysis", label: "Auswertung" },
-  { id: "forecast", label: "Prognose & Regeln" },
   { id: "data", label: "Daten" },
 ] as const;
 type Tab = (typeof TABS)[number]["id"];
@@ -109,7 +108,7 @@ export default function App() {
         {error && <p role="alert" className="rounded-xl bg-amber-50 p-4 text-sm text-amber-900 ring-1 ring-amber-300">Die Daten konnten nicht geladen werden. Versuche es mit «Aktualisieren» nochmals.</p>}
         {source === "cache" && <p role="status" className="rounded-xl bg-amber-50 p-4 text-sm text-amber-900 ring-1 ring-amber-300">Die Datenbank ist nicht erreichbar. Du siehst eine ältere Kopie der Daten.</p>}
 
-        {data.length > 0 && tab !== "forecast" && (
+        {data.length > 0 && (
           <div className="flex flex-wrap items-center gap-3">
             <Segmented label="Zeitraum" value={preset} onChange={choose} options={[
               { id: "all", label: "Alle Jahre" }, { id: "five", label: "Letzte 5" }, { id: "last", label: String(last) },
@@ -128,12 +127,13 @@ export default function App() {
 
         {data.length === 0 ? (
           loading && <p className="py-24 text-center text-slate-600">Daten werden geladen …</p>
-        ) : tab === "forecast" ? (
-          <ForecastView prognosis={prognosis} mode={mode} setMode={setMode} custom={custom} setCustom={setCustom} />
         ) : rows.length === 0 ? (
           <p className="py-24 text-center text-slate-600">Keine Spiele in diesem Zeitraum.</p>
         ) : tab === "overview" ? (
-          <Overview rows={rows} prognosis={prognosis} />
+          <>
+            <Overview rows={rows} prognosis={prognosis} />
+            <ForecastView prognosis={prognosis} mode={mode} setMode={setMode} custom={custom} setCustom={setCustom} />
+          </>
         ) : tab === "tally" ? (
           <TallyView rows={rows} sheets={sheets} source={source} />
         ) : tab === "analysis" ? (

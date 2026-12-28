@@ -1,0 +1,12 @@
+# Das gebaute Frontend ist in .gitignore, wird in der Cloud aber gebraucht.
+!frontend/dist/
+
+# Nie hochladen: Zugangsdaten werden in FastAPI Cloud als Variablen gesetzt.
+.env
+
+# In der Cloud unnoetig
+.venv/
+tests/
+frontend/node_modules/
+frontend/public/
+frontend/src/
