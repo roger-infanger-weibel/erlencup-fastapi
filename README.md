@@ -1,7 +1,12 @@
 # Erlencup Wanderpokal Tracker (FastAPI)
 
-FastAPI ersetzt den bisherigen Node/Express-Server. Das React-Frontend ist
-unverändert, die MariaDB bleibt extern und wird nur gelesen.
+Statistik zum Wanderpokal Patrick gegen Roger: Übersicht mit Trendlinie,
+Prognose und Regeln, Strichliste pro Jahr, Auswertung und alle Spiele.
+
+Online: https://erlencup.fastapicloud.dev
+
+FastAPI liefert die Daten und das gebaute React-Frontend aus. Die MariaDB
+liegt extern und wird nur gelesen.
 
 ## Einrichten
 
