@@ -131,11 +131,11 @@ export default function App() {
           <p className="py-24 text-center text-slate-600">Keine Spiele in diesem Zeitraum.</p>
         ) : tab === "overview" ? (
           <>
-            <Overview rows={rows} prognosis={prognosis} />
+            <Overview data={data} rows={rows} prognosis={prognosis} />
             <ForecastView prognosis={prognosis} mode={mode} setMode={setMode} custom={custom} setCustom={setCustom} />
           </>
         ) : tab === "tally" ? (
-          <TallyView rows={rows} sheets={sheets} source={source} />
+          <TallyView rows={rows} sheets={sheets} />
         ) : tab === "analysis" ? (
           <Analysis rows={rows} />
         ) : (

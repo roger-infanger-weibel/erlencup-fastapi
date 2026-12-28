@@ -1,6 +1,7 @@
 import { useMemo } from "react";
 import { Bar, CartesianGrid, Cell, ComposedChart, Line, LineChart, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
-import { COLORS, currentStreak, FIRST_SEASON, Forecast, FORECAST_YEAR, leaderOf, NAMES, points, runningLead, seasonsOf } from "./stats";
+import { COLORS, currentStreak, Forecast, FORECAST_YEAR, leaderOf, NAMES, points, runningLead, seasonsOf } from "./stats";
+import Trophy from "./Trophy";
 import { ErlencupRow } from "./types";
 import { AXIS, Card, PlayerTag, SplitBar, TipBox } from "./ui";
 
@@ -41,15 +42,13 @@ function ScoreTip({ active, payload }: any) {
   );
 }
 
-export default function Overview({ rows, prognosis }: { rows: ErlencupRow[]; prognosis: Forecast }) {
+export default function Overview({ data, rows, prognosis }: { data: ErlencupRow[]; rows: ErlencupRow[]; prognosis: Forecast }) {
   const { seasons, slope } = useMemo(() => seasonsOf(rows), [rows]);
   const days = useMemo(() => runningLead(rows), [rows]);
   const streak = useMemo(() => currentStreak(rows), [rows]);
   const p = points(rows, "P");
   const r = points(rows, "R");
   const last = seasons[seasons.length - 1];
-  const decided = seasons.filter(s => s.year >= FIRST_SEASON && s.year < FORECAST_YEAR);
-  const titles = (lead: 1 | -1) => decided.filter(s => Math.sign(s.lead) === lead).length;
   const favourite = prognosis.win.P >= 50 ? "P" : "R";
   const pct = (n: number) => `${((n / (p + r || 1)) * 100).toFixed(1)} %`;
   const yearTicks = seasons.length > 1 ? seasons.map(s => days.find(d => d.year === s.year)!.date) : undefined;
@@ -81,9 +80,10 @@ export default function Overview({ rows, prognosis }: { rows: ErlencupRow[]; pro
         <div className="mt-4"><SplitBar p={p} r={r} /></div>
       </Card>
 
-      <div className="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
+      <Trophy data={data} />
+
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-3 sm:gap-5">
         <Tile label={`Saison ${last.year}`} value={`${last.P} : ${last.R}`} note={leadText(last.lead)} />
-        <Tile label="Saisonsiege" value={`${titles(1)} : ${titles(-1)}`} note="Patrick : Roger" />
         <Tile label="Aktuelle Serie" value={`${streak.count} ${streak.count === 1 ? "Sieg" : "Siege"}`} note={`${streak.player ? NAMES[streak.player] : "–"}, bis ${rows[rows.length - 1].Date}`} />
         <Tile label={`Prognose ${FORECAST_YEAR}`} value={`${NAMES[favourite]} ${prognosis.win[favourite].toFixed(0)} %`} note="Chance auf den Saisonsieg" />
       </div>
